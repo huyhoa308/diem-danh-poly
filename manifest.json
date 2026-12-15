@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Điểm danh Poly",
+  "version": "1.3.0",
+  "description": "Tự cập nhật điểm danh các lớp đang dạy mỗi khi vào gv.poly.edu.vn, lọc sinh viên vắng nhiều, nhắc điểm danh, xuất lịch dạy/coi thi.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "nativeMessaging",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://gv.poly.edu.vn/*"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gv.poly.edu.vn/*"
+      ],
+      "js": [
+        "pagefetch.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gv.poly.edu.vn/*"
+      ],
+      "js": [
+        "shared.js",
+        "sync.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Điểm danh Poly",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0CSZd/MLHk4gmEw1nzJ64CVZKBPI3N4XCwsUwR+hJeVJtAOzArKXc0Hp6pRFuHD8LCcmDGctFZeKdHxGRlUESCC+g46W3ECuO7lmvSQMAdIbjcv82eRnEo+6Q2fPRSirG+Vqz/TgRgk+izedjPDM+0v5ix9CKb83sUF01qgXUEljAWu9619Jx3gN2ywsc9uZYBHr/ACRx0XIlpQ7gNYeF3WDETPELMaxz1NoBeK1XRGEM5hlAK4r46ig0lE1Xh1e9ip/NO82Cl71O03ffZ7rCjV+SvcTabfMPhhon0nKKd1KIM2S6Zx0/VgNPPe5t+lBuQqd2NHfAaEizRQ3yGn+IwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
